@@ -59,5 +59,5 @@ export const PROVIDERS: Provider[] = [
 
 export const providerOf = (id: string) => PROVIDERS.find((p) => p.id === id) ?? null;
 
-/** The owner's local model from COACH_LOCAL_URL / COACH_LOCAL_MODEL (Ollama, LM Studio, vLLM). */
-export const localModel = (url: string, model: string) => createOpenAICompatible({ name: "local", baseURL: url })(model);
+/** The owner's local model from COACH_LOCAL_URL / COACH_LOCAL_MODEL (Ollama, LM Studio, vLLM), with COACH_LOCAL_KEY if it needs one. */
+export const localModel = (url: string, model: string, apiKey?: string) => createOpenAICompatible({ name: "local", baseURL: url, apiKey })(model);

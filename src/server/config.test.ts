@@ -51,6 +51,7 @@ describe("parseConfig", () => {
   it("coach: the owner's local model needs its URL and model together; off by default", () => {
     expect(parseConfig({}).coachLocal).toBeNull();
     expect(parseConfig({ COACH_LOCAL_URL: "http://localhost:11434/v1", COACH_LOCAL_MODEL: "llama3.2" }).coachLocal).toEqual({ url: "http://localhost:11434/v1", model: "llama3.2" });
+    expect(parseConfig({ COACH_LOCAL_URL: "http://localhost:3001/v1", COACH_LOCAL_MODEL: "auto", COACH_LOCAL_KEY: "k" }).coachLocal).toEqual({ url: "http://localhost:3001/v1", model: "auto", key: "k" });
     expect(() => parseConfig({ COACH_LOCAL_URL: "http://localhost:11434/v1" })).toThrow(/COACH_LOCAL_MODEL: set COACH_LOCAL_URL and COACH_LOCAL_MODEL together/);
     expect(parseConfig({}).coachMock).toBe(false);
   });

@@ -95,7 +95,7 @@ export type ModelProblem = "no_access" | "no_consent" | "no_key" | "key_unreadab
 /** The model to answer with: the user's provider and key, the owner's local model, or the mock in e2e. */
 export function modelFor(provider: string, model: string, apiKey: string | null): LanguageModel | null {
   const cfg = getConfig();
-  if (provider === "local") return cfg.coachLocal ? localModel(cfg.coachLocal.url, cfg.coachLocal.model) : null;
+  if (provider === "local") return cfg.coachLocal ? localModel(cfg.coachLocal.url, cfg.coachLocal.model, cfg.coachLocal.key) : null;
   if (provider === "mock") return cfg.coachMock ? mockModel() : null;
   const p = providerOf(provider);
   return p && apiKey ? p.create(apiKey, model) : null;

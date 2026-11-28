@@ -31,6 +31,7 @@ const Env = z
     /** Coach: an OpenAI-compatible server the owner runs (Ollama, LM Studio), offered to users with no key needed. */
     COACH_LOCAL_URL: z.url("must be a URL, e.g. http://localhost:11434/v1").optional(),
     COACH_LOCAL_MODEL: z.string().optional(),
+    COACH_LOCAL_KEY: z.string().optional(),
     /** Tests and e2e only: a scripted coach model. Refused in production. */
     COACH_MOCK: z.stringbool().default(false),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
@@ -92,7 +93,7 @@ export function parseConfig(env: Record<string, string | undefined>) {
     /** The starting sign-up mode; the admin panel's choice (server_settings) wins once made. */
     signup: e.DISABLE_SIGNUP ? ("closed" as const) : e.SIGNUP,
     adminEmails: e.ADMIN_EMAILS ?? [],
-    coachLocal: e.COACH_LOCAL_URL && e.COACH_LOCAL_MODEL ? { url: e.COACH_LOCAL_URL, model: e.COACH_LOCAL_MODEL } : null,
+    coachLocal: e.COACH_LOCAL_URL && e.COACH_LOCAL_MODEL ? { url: e.COACH_LOCAL_URL, model: e.COACH_LOCAL_MODEL, key: e.COACH_LOCAL_KEY } : null,
     coachMock: e.COACH_MOCK,
     supportEmail: e.SUPPORT_EMAIL ?? null,
     port: e.PORT,
